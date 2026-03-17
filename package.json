@@ -31,7 +31,8 @@
     "react-router-dom": "6.22.2",
     "rxjs": "7.8.2",
     "tss-react": "4.9.19",
-    "vite-tsconfig-paths": "5.1.4"
+    "vite-tsconfig-paths": "5.1.4",
+    "yarn": "^1.22.22"
   },
   "devDependencies": {
     "@babel/preset-env": "^7.24.0",
@@ -43,6 +44,7 @@
     "@types/jest": "30.0.0",
     "@types/react": "^18.2.63",
     "@types/react-dom": "^18.2.19",
+    "@types/react-router-dom": "^5.3.3",
     "@typescript-eslint/eslint-plugin": "^7.1.1",
     "@typescript-eslint/parser": "^7.1.1",
     "@vitejs/plugin-react": "^4.2.1",
@@ -81,6 +83,26 @@
       "<rootDir>/src/**/*.{spec,test}.{js,jsx,ts,tsx}"
     ],
     "testEnvironment": "jsdom",
+    "transform": {
+      "^.+\\.(js|jsx|ts|tsx)$": [
+        "babel-jest",
+        {
+          "configFile": false,
+          "presets": [
+            [
+              "@babel/preset-env",
+              {
+                "targets": {
+                  "node": "current"
+                }
+              }
+            ],
+            "@babel/preset-react",
+            "@babel/preset-typescript"
+          ]
+        }
+      ]
+    },
     "moduleNameMapper": {
       "^src/(.*)$": "<rootDir>/src/$1",
       "\\.(css|less|scss|sass)$": "identity-obj-proxy"
